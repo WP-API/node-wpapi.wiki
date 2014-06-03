@@ -32,3 +32,17 @@ postsQuery.get(function( err, data ) {}); // GET, then trigger a callback fn
 postsQuery.then(function( data ) {}, function( err ) {}); // Defaults to GET
 postsQuery.get().then(function( data ) {}, function( err ) {}); // Specify GET explicitly
 ```
+Queries for alternate resources are possible:
+```js
+wp.taxonomies().then(function( taxonomies ) {
+  taxonomies.forEach(function( tax ) {
+    console.log( tax.slug );
+  });
+});
+wp.users().me().get(function( err, data ) {
+  if ( ! err ) {
+    console.log("I am " + data.nicename;
+  }
+});
+```
+Each of these methods, `posts`, `pages`, `users`, `media`, etc, will instantiate a new query object with a custom constructor inheriting from a common wpQuery object. `wpQuery` will be responsible for building query parameter strings from the query objects' options hashes, while the child query constructors will handle defining the endpoint against which the request is to be made.
