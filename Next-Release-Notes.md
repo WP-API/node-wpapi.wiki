@@ -1,0 +1,3 @@
+- Added `.toString()` method to WPRequest objects, which returns the full rendered URI for a query
+- Added `.before` and `.after` chaining methods to specify date queries
+- Improvements to integration tests & documentation
